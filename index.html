@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jal Gram - Rural Water Management</title>
+    <!-- Google Fonts for better readability -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* --- Base Styles & Variables --- */
+        :root {
+            --primary-color: #0d47a1; /* Deep Blue */
+            --secondary-color: #1976d2; /* Brighter Blue */
+            --accent-color: #43a047; /* Softer Green */
+            --light-bg: #f8fafc;
+            --white: #ffffff;
+            --dark-text: #2c3e50;
+            --light-text: #7f8c8d;
+            --border-color: #e0e0e0;
+            --status-green: #4caf50;
+            --status-yellow: #ffb300;
+            --status-red: #e53935;
+            --status-blue: #1976d2; /* For 'Submitted' status */
+            --shadow-light: 0 4px 15px rgba(0, 0, 0, 0.08);
+            --shadow-strong: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Page transition animation */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* --- Landing Page --- */
+        #landing-page .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+        }
+        .logo i {
+            margin-right: 12px;
+            font-size: 32px;
+        }
+
+        #landing-page .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(to top, rgba(13, 71, 161, 0.8), rgba(13, 71, 161, 0.6)), url('https://images.unsplash.com/photo-1617823902391-18274539871c?q=80&w=2070&auto=format&fit=crop') no-repeat center center;
+            background-size: cover;
+            border-radius: 24px;
+            margin-top: 20px;
+        }
+
+        #landing-page .hero h1 {
+            font-size: 52px;
+            color: var(--white);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        #landing-page .hero p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 650px;
+            margin: 0 auto 40px;
+        }
+
+        .cta-buttons button {
+            padding: 15px 35px;
+            font-size: 18px;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-light);
+        }
+        .cta-primary {
+            background-color: var(--white);
+            color: var(--primary-color);
+        }
+        .cta-primary:hover {
+            background-color: #f1f1f1;
+            transform: translateY(-3px);
+        }
+        .cta-secondary {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+        .cta-secondary:hover {
+             background-color: var(--white);
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        /* --- Login/Register Page Styles --- */
+        .auth-container {
+            max-width: 450px;
+            margin: 40px auto;
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-strong);
+        }
+        .form-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-radius: 12px;
+            background-color: var(--light-bg);
+            padding: 5px;
+        }
+        .form-tabs button {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            background-color: transparent;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            color: var(--light-text);
+        }
+        .form-tabs button.active {
+            background-color: var(--white);
+            color: var(--primary-color);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .auth-form {
+            display: none;
+        }
+        .auth-form.active {
+            display: block;
+        }
+
+        /* --- Dashboard Styles --- */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 25px;
+            background-color: var(--white);
+            box-shadow: var(--shadow-light);
+            border-radius: 16px;
+            margin-bottom: 30px;
+        }
+        
+        .dashboard-header .user-info {
+            font-weight: 500;
+            font-size: 18px;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .home-button {
+            background-color: var(--light-bg);
+            border: 1px solid var(--border-color);
+            color: var(--secondary-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .home-button:hover {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            border-color: var(--secondary-color);
+        }
+
+        #language-switcher {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: transparent;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .dashboard-tile {
+            background: linear-gradient(145deg, var(--white), #f1f5f9);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: var(--shadow-light);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            border: 1px solid #f0f0f0;
+        }
+        
+        .dashboard-tile:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-strong);
+        }
+
+        .dashboard-tile i {
+            font-size: 48px;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            background: -webkit-linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .dashboard-tile h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--dark-text);
+        }
+        
+        .alert-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--status-red);
+            color: var(--white);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            border: 2px solid var(--white);
+        }
+        
+        /* --- Wireframe Page Styles --- */
+        .wireframe-page {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-light);
+        }
+
+        .wireframe-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+            justify-content: space-between;
+        }
+        
+        .back-button {
+            font-size: 24px;
+            margin-right: 20px;
+            cursor: pointer;
+            color: var(--secondary-color);
+            transition: color 0.2s;
+        }
+        .back-button:hover {
+            color: var(--primary-color);
+        }
+
+        .wireframe-header h2 {
+            font-size: 26px;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 25px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.2);
+        }
+        
+        /* Custom Toggle Switch */
+        .toggle-switch {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+        .switch input { display: none; }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px; width: 26px;
+            left: 4px; bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        input:checked + .slider { background-color: var(--status-green); }
+        input:checked + .slider:before { transform: translateX(26px); }
+        
+        /* Alert/Item List Styles */
+        .item-list { list-style: none; }
+        .list-item {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 15px;
+            background: linear-gradient(145deg, var(--white), #f1f5f9);
+        }
+        .list-item-icon {
+            font-size: 24px;
+            margin-right: 20px;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: var(--white);
+        }
+        .list-item-content p {
+            font-weight: 600;
+        }
+        .list-item-content span {
+            font-size: 14px;
+            color: var(--light-text);
+        }
+        .icon-red { background-color: var(--status-red); }
+        .icon-yellow { background-color: var(--status-yellow); }
+        .icon-green { background-color: var(--status-green); }
+        .icon-blue { background-color: var(--status-blue); }
+        
+        /* Simple Chart */
+        .chart-container {
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            background: var(--white);
+        }
+        .chart-title {
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 30px;
+            font-size: 18px;
+        }
+        .bar-chart {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            height: 200px;
+        }
+        .bar {
+            width: 30px;
+            background: linear-gradient(to top, var(--secondary-color), #64b5f6);
+            text-align: center;
+            color: var(--dark-text);
+            position: relative;
+            border-radius: 8px 8px 0 0;
+            transition: background-color 0.3s;
+        }
+        .bar:hover {
+            background: linear-gradient(to top, var(--primary-color), var(--secondary-color));
+        }
+        .bar span {
+            position: absolute;
+            bottom: -25px;
+            width: 100%;
+            left: 0;
+            font-size: 14px;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <!-- ======================= LANDING PAGE ======================= -->
+    <section id="landing-page" class="page active">
+        <div class="container">
+            <header class="header">
+                <div class="logo"><i class="fas fa-hand-holding-water"></i> <span data-lang-key="title">Jal Gram</span></div>
+                <nav>
+                    <!-- Future navigation links -->
+                </nav>
+            </header>
+            
+            <main class="hero">
+                <h1 data-lang-key="hero_title">Empowering Villages with Smart Water Management</h1>
+                <p data-lang-key="hero_subtitle">A simple digital assistant for Gram Panchayats to easily monitor, maintain, and sustain their local water supply systems.</p>
+                <div class="cta-buttons">
+                    <button class="cta-primary" onclick="showPage('gp-login-page')" data-lang-key="gp_login_button">Gram Panchayat Login</button>
+                    <button class="cta-secondary" onclick="showPage('civilian-login-register-page')" data-lang-key="civilian_login_button">Civilian Login/Register</button>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <!-- ======================= CIVILIAN LOGIN/REGISTER PAGE ======================= -->
+    <section id="civilian-login-register-page" class="page">
+        <div class="auth-container">
+            <div class="wireframe-header" style="justify-content: center; border-bottom: none; margin-bottom: 20px;">
+                <i class="fas fa-arrow-left back-button" onclick="showPage('landing-page')"></i>
+                <h2 data-lang-key="civilian_portal">Civilian Portal</h2>
+            </div>
+            <div class="form-tabs">
+                <button id="login-tab-btn" class="active" onclick="switchAuthForm('login')" data-lang-key="login">Login</button>
+                <button id="register-tab-btn" onclick="switchAuthForm('register')" data-lang-key="register">Register</button>
+            </div>
+
+            <!-- Civilian Login Form -->
+            <form id="login-form" class="auth-form active">
+                <div class="form-group">
+                    <label for="login-mobile" data-lang-key="email_phone">Email / Phone Number</label>
+                    <input type="text" id="login-mobile" placeholder="Enter your email or phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password" data-lang-key="password">Password</label>
+                    <input type="password" id="login-password" placeholder="Enter your password" required>
+                </div>
+                <button type="button" class="cta-primary" style="width:100%;" onclick="showPage('civilian-dashboard-page')">Login</button>
+            </form>
+
+            <!-- Civilian Register Form -->
+            <form id="register-form" class="auth-form">
+                 <div class="form-group">
+                    <label for="register-name" data-lang-key="full_name">Full Name</label>
+                    <input type="text" id="register-name" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-mobile" data-lang-key="email_phone">Email / Phone Number</label>
+                    <input type="text" id="register-mobile" placeholder="Enter your email or phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-gp" data-lang-key="gram_panchayat">Gram Panchayat</label>
+                    <input type="text" id="register-gp" placeholder="Enter your Gram Panchayat name" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password" data-lang-key="password">Create Password</label>
+                    <input type="password" id="register-password" placeholder="Create a strong password" required>
+                </div>
+                <button type="button" class="cta-primary" style="width:100%;" onclick="showPage('civilian-dashboard-page')" data-lang-key="register">Register</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ======================= GP LOGIN PAGE ======================= -->
+    <section id="gp-login-page" class="page">
+        <div class="auth-container">
+            <div class="wireframe-header" style="justify-content: center; border-bottom: none; margin-bottom: 20px;">
+                <i class="fas fa-arrow-left back-button" onclick="showPage('landing-page')"></i>
+                <h2 data-lang-key="gp_portal">Gram Panchayat Portal</h2>
+            </div>
+             <form id="gp-login-form">
+                <div class="form-group">
+                    <label for="gp-login-id" data-lang-key="gp_id">GP ID / Email / Phone</label>
+                    <input type="text" id="gp-login-id" placeholder="Enter your official ID" required>
+                </div>
+                <div class="form-group">
+                    <label for="gp-login-password" data-lang-key="password">Password</label>
+                    <input type="password" id="gp-login-password" placeholder="Enter your password" required>
+                </div>
+                <button type="button" class="cta-primary" style="width:100%;" onclick="showPage('dashboard-home')">Login</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ======================= CIVILIAN DASHBOARD PAGE ======================= -->
+    <section id="civilian-dashboard-page" class="page">
+        <header class="dashboard-header">
+            <div class="user-info">
+                <i class="fas fa-user-circle"></i> <span data-lang-key="welcome_civilian">Welcome, Ramesh</span>
+            </div>
+            <div class="header-actions">
+                 <button class="home-button" onclick="showPage('landing-page')" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </header>
+        <div class="container" style="padding-top: 0;">
+            <div class="dashboard-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+                <div class="dashboard-tile" onclick="showPage('community-feedback-form')">
+                    <i class="fas fa-plus-circle"></i>
+                    <h3 data-lang-key="report_new_issue">Report a New Issue</h3>
+                </div>
+                <div class="dashboard-tile" onclick="showPage('track-issues-page')">
+                    <i class="fas fa-history"></i>
+                    <h3 data-lang-key="track_my_issues">Track My Issues</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <!-- ======================= TRACK MY ISSUES PAGE (CIVILIAN) ======================= -->
+    <section id="track-issues-page" class="page wireframe-page">
+        <div class="wireframe-header">
+            <i class="fas fa-arrow-left back-button" onclick="showPage('civilian-dashboard-page')"></i>
+            <h2 data-lang-key="my_submitted_issues">My Submitted Issues</h2>
+            <button class="home-button" onclick="showPage('landing-page')" title="Go to Home Page">
+                <i class="fas fa-home"></i>
+            </button>
+        </div>
+        <ul class="item-list">
+             <li class="list-item">
+                <div class="list-item-icon icon-green"><i class="fas fa-check-circle"></i></div>
+                <div class="list-item-content">
+                    <p data-lang-key="issue_leak">Leakage</p>
+                    <span><b data-lang-key="status">Status:</b> <span data-lang-key="resolved">Resolved</span> | Submitted: 2 days ago</span>
+                </div>
+            </li>
+            <li class="list-item">
+                <div class="list-item-icon icon-yellow"><i class="fas fa-cogs"></i></div>
+                <div class="list-item-content">
+                    <p data-lang-key="issue_no_water">No Water</p>
+                    <span><b data-lang-key="status">Status:</b> <span data-lang-key="in_progress">In Progress</span> | Submitted: 8 hours ago</span>
+                </div>
+            </li>
+             <li class="list-item">
+                <div class="list-item-icon icon-blue"><i class="fas fa-paper-plane"></i></div>
+                <div class="list-item-content">
+                    <p data-lang-key="issue_dirty_water">Dirty Water</p>
+                    <span><b data-lang-key="status">Status:</b> <span data-lang-key="submitted">Submitted</span> | Submitted: 15 minutes ago</span>
+                </div>
+            </li>
+        </ul>
+    </section>
+
+    <!-- ======================= GP DASHBOARD & WIREFRAMES ======================= -->
+    <div class="container">
+        <!-- Dashboard Home -->
+        <section id="dashboard-home" class="page">
+            <header class="dashboard-header">
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i> <span data-lang-key="welcome_user">Welcome, Sarpanch Rekha</span>
+                </div>
+                <div class="header-actions">
+                    <select id="language-switcher" onchange="switchLanguage(this.value)">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी (Hindi)</option>
+                    </select>
+                    <button class="home-button" onclick="showPage('landing-page')" title="Go to Home Page">
+                        <i class="fas fa-home"></i>
+                    </button>
+                </div>
+            </header>
+            <div class="dashboard-grid">
+                <div class="dashboard-tile" onclick="showPage('monitoring-form')">
+                    <i class="fas fa-tasks"></i>
+                    <h3 data-lang-key="daily_monitoring">Daily Monitoring</h3>
+                </div>
+                <div class="dashboard-tile" onclick="showPage('alerts-page')">
+                    <div class="alert-badge">2</div>
+                    <i class="fas fa-bell"></i>
+                    <h3 data-lang-key="faults_alerts">Faults & Alerts</h3>
+                </div>
+                <div class="dashboard-tile" onclick="showPage('quality-form')">
+                    <i class="fas fa-vial-virus"></i>
+                    <h3 data-lang-key="water_quality_checks">Water Quality Checks</h3>
+                </div>
+                <div class="dashboard-tile" onclick="showPage('reports-page')">
+                    <i class="fas fa-chart-pie"></i>
+                    <h3 data-lang-key="reports_analytics">Reports & Analytics</h3>
+                </div>
+                <div class="dashboard-tile" onclick="showPage('community-feedback-list')">
+                    <i class="fas fa-users-line"></i>
+                    <h3 data-lang-key="community_feedback">Community Feedback</h3>
+                </div>
+                 <div class="dashboard-tile">
+                    <i class="fas fa-tools"></i>
+                    <h3 data-lang-key="maintenance_scheduler">Maintenance Scheduler</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wireframe: Daily Monitoring Form -->
+        <section id="monitoring-form" class="page wireframe-page">
+            <div class="wireframe-header">
+                <i class="fas fa-arrow-left back-button" onclick="showPage('dashboard-home')"></i>
+                <h2 data-lang-key="daily_monitoring_form_title">Daily Monitoring Report</h2>
+                <button class="home-button" onclick="showPage('landing-page')" title="Go to Home Page">
+                    <i class="fas fa-home"></i>
+                </button>
+            </div>
+            <form>
+                <div class="form-group">
+                    <label for="pump-hours" data-lang-key="pump_hours">Pump Running Hours</label>
+                    <input type="number" id="pump-hours" placeholder="e.g., 4.5">
+                </div>
+                <div class="form-group">
+                    <label data-lang-key="valve_status">Main Valve Status</label>
+                    <div class="toggle-switch">
+                        <span data-lang-key="closed">Closed</span>
+                        <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                        <span data-lang-key="open">Open</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="water-level" data-lang-key="water_storage_level">Water Storage Level (%)</label>
+                    <input type="range" id="water-level" min="0" max="100" value="80" style="width: 100%;">
+                </div>
+                <button type="submit" class="cta-primary" style="width:100%;" data-lang-key="submit_report">Submit Report</button>
+            </form>
+        </section>
+
+        <!-- Wireframe: Fault/Alert Page -->
+        <section id="alerts-page" class="page wireframe-page">
+             <div class="wireframe-header">
+                <i class="fas fa-arrow-left back-button" onclick="showPage('dashboard-home')"></i>
+                <h2 data-lang-key="faults_alerts">Faults & Alerts</h2>
+                <button class="home-button" onclick="showPage('landing-page')" title="Go to Home Page">
+                    <i class="fas fa-home"></i>
+                </button>
+            </div>
+            <ul class="item-list">
+                <li class="list-item">
+                    <div class="list-item-icon icon-red"><i class="fas fa-exclamation-triangle"></i></div>
+                    <div class="list-item-content">
+                        <p data-lang-key="alert1_title">Leak Detected: Near Primary School</p>
+                        <span data-lang-key="alert1_time">Reported: 2 hours ago</span>
+                    </div>
+                </li>
+                 <li class="list-item">
+                    <div class="list-item-icon icon-yellow"><i class="fas fa-clock"></i></div>
+                    <div class="list-item-content">
+                        <p data-lang-key="alert2_title">Preventive Maintenance Due: Pump Motor</p>
+                        <span data-lang-key="alert2_time">Due in: 3 days</span>
+                    </div>
+                </li>
+            </ul>
+        </section>
+        
+        <!-- Wireframe: Water Quality Test Entry -->
+        <section id="quality-form" class="page wireframe-page">
+             <div class="wireframe-header">
+                <i class="fas fa-arrow-left back-button" onclick="showPage('dashboard-home')"></i>
+                <h2 data-lang-key="water_quality_entry_title">Log Water Quality Test</h2>
+                <button class="home-button" onclick="showPage('landing-page')" title="Go to Home Page">
+                    <i class="fas fa-home"></i>
+                </button>
+            </div>
+             <form>
+                <div class="form-group">
+                    <label for="test-chlorine" data-lang-key="chlorine_level">Chlorine Level (mg/L)</label>
+                    <input type="number" id="test-chlorine" step="0.1" placeholder="e.g., 0.5">
+                </div>
+                 <div class="form-group">
+                    <label for="test-ph" data-lang-key="ph_value">pH Value</label>
+                    <input type="number" id="test-ph" step="0.1" placeholder="e.g., 7.2">
+                </div>
+                 <div class="form-group">
+                    <label for="test-turbidity" data-lang-key="turbidity_ntu">Turbidity (NTU)</label>
+                    <input type="number" id="test-turbidity" step="0.1" placeholder="e.g., 1.5">
+                </div>
+                <button type="submit" class="cta-primary" style="width:100%;" data-lang-key="log_test_results">Log Test Results</button>
+            </form>
+        </section>
+
+        <!-- Wireframe: Reports & Analytics View -->
+        <section id="reports-page" class="page wireframe-page">
+             <div class="wireframe-header">
+                <i class="fas fa-arrow-left back-button" onclick="showPage('dashboard-home')"></i>
+                <h2 data-lang-key="reports_analytics">Reports & Analytics</h2>
+                <button class="home-button" onclick="showPage('landing-page')" title="Go to Home Page">
+                    <i class="fas fa-home"></i>
+                </button>
+            </div>
+            <div class="chart-container">
+                <p class="chart-title" data-lang-key="weekly_supply_hours">Weekly Water Supply Hours</p>
+                <div class="bar-chart">
+                    <div class="bar" style="height: 60%;"><span>Mon</span></div>
+                    <div class="bar" style="height: 75%;"><span>Tue</span></div>
+                    <div class="bar" style="height: 70%;"><span>Wed</span></div>
+                    <div class="bar" style="height: 85%;"><span>Thu</span></div>
+                    <div class="bar" style="height: 80%;"><span>Fri</span></div>
+                </div>
+            </div>
+            <div style="text-align:center; margin-top: 30px;">
+                 <button class="cta-secondary" data-lang-key="export_report">Export Report (PDF)</button>
+            </div>
+        </section>
+        
+        <!-- Wireframe: Community Feedback Entry Page -->
+        <section id="community-feedback-form" class="page wireframe-page">
+             <div class="wireframe-header">
+                 <i class="fas fa-arrow-left back-button" onclick="showPage('civilian-dashboard-page')"></i>
+                <h2 data-lang-key="report_issue_title">Report an Issue</h2>
+                <button class="home-button" onclick="showPage('landing-page')" title="Go to Home Page">
+                    <i class="fas fa-home"></i>
+                </button>
+            </div>
+            <p style="margin-bottom: 20px; color: var(--light-text);" data-lang-key="report_issue_audio_desc">Please describe your problem by recording an audio message. You can also add a photo.</p>
+             <form id="complaint-form">
+                 <div class="form-group">
+                    <label for="issue-photo" data-lang-key="upload_photo">Upload Photo (Optional)</label>
+                    <input type="file" id="issue-photo" accept="image/*">
+                </div>
+                 <div class="form-group">
+                    <label data-lang-key="record_complaint">Record Your Complaint</label>
+                    <div id="audio-recorder" style="border: 1px solid var(--border-color); padding: 15px; border-radius: 12px; text-align: center;">
+                        <button type="button" id="record-btn" class="cta-secondary" style="width: auto; padding: 15px 30px; border-color: var(--secondary-color); color: var(--secondary-color);">
+                            <i class="fas fa-microphone"></i> <span data-lang-key="start_recording">Start Recording</span>
+                        </button>
+                        <button type="button" id="stop-btn" class="cta-secondary" style="width: auto; padding: 15px 30px; display: none; border-color: var(--status-red); color: var(--status-red);">
+                            <i class="fas fa-stop-circle"></i> <span data-lang-key="stop_recording">Stop Recording</span>
+                        </button>
+                        <p id="recording-status" style="color: var(--status-red); display: none; margin-top: 15px;">
+                            <i class="fas fa-circle" style="animation: blink 1s infinite;"></i> <span data-lang-key="recording">Recording...</span>
+                        </p>
+                        <audio id="audio-playback" controls style="width: 100%; margin-top: 15px; display: none;"></audio>
+                    </div>
+                </div>
+                <button type="submit" class="cta-primary" style="width:100%;" data-lang-key="submit_issue">Submit Issue</button>
+            </form>
+        </section>
+        
+        <!-- Wireframe: Community Feedback List (for GP) -->
+        <section id="community-feedback-list" class="page wireframe-page">
+            <div class="wireframe-header">
+                <i class="fas fa-arrow-left back-button" onclick="showPage('dashboard-home')"></i>
+                <h2 data-lang-key="community_feedback">Community Feedback</h2>
+                <button class="home-button" onclick="showPage('landing-page')" title="Go to Home Page">
+                    <i class="fas fa-home"></i>
+                </button>
+            </div>
+            <ul class="item-list">
+                 <li class="list-item">
+                    <div class="list-item-icon icon-green"><i class="fas fa-user-check"></i></div>
+                    <div class="list-item-content">
+                        <p data-lang-key="feedback1_title">No water in Harijan Basti</p>
+                        <span><b data-lang-key="status">Status:</b> <span data-lang-key="resolved">Resolved</span></span>
+                    </div>
+                </li>
+                <li class="list-item">
+                    <div class="list-item-icon icon-yellow"><i class="fas fa-user-clock"></i></div>
+                    <div class="list-item-content">
+                        <p data-lang-key="feedback2_title">Low pressure near Anganwadi</p>
+                        <span><b data-lang-key="status">Status:</b> <span data-lang-key="in_progress">In Progress</span></span>
+                    </div>
+                </li>
+            </ul>
+        </section>
+    </div>
+
+    <script>
+        const pages = document.querySelectorAll('.page');
+        const defaultPage = 'landing-page';
+
+        function showPage(pageId) {
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            const activePage = document.getElementById(pageId);
+            if(activePage) {
+                activePage.classList.add('active');
+            } else {
+                document.getElementById(defaultPage).classList.add('active');
+            }
+            window.scrollTo(0, 0);
+        }
+
+        function switchAuthForm(formType) {
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+            const loginTab = document.getElementById('login-tab-btn');
+            const registerTab = document.getElementById('register-tab-btn');
+
+            if (formType === 'login') {
+                loginForm.classList.add('active');
+                registerForm.classList.remove('active');
+                loginTab.classList.add('active');
+                registerTab.classList.remove('active');
+            } else {
+                loginForm.classList.remove('active');
+                registerForm.classList.add('active');
+                loginTab.classList.remove('active');
+                registerTab.classList.add('active');
+            }
+        }
+        
+        // --- Audio Recording Logic & Complaint Submission ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize the page view first
+            showPage(defaultPage);
+
+            const recordBtn = document.getElementById('record-btn');
+            const stopBtn = document.getElementById('stop-btn');
+            const audioPlayback = document.getElementById('audio-playback');
+            const recordingStatus = document.getElementById('recording-status');
+            let mediaRecorder;
+            let audioChunks = [];
+
+            if(recordBtn) {
+                recordBtn.addEventListener('click', async () => {
+                    try {
+                        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                        mediaRecorder = new MediaRecorder(stream);
+                        
+                        mediaRecorder.ondataavailable = event => {
+                            audioChunks.push(event.data);
+                        };
+
+                        mediaRecorder.onstop = () => {
+                            const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+                            const audioUrl = URL.createObjectURL(audioBlob);
+                            audioPlayback.src = audioUrl;
+                            audioPlayback.style.display = 'block';
+                            audioChunks = []; // Reset chunks for next recording
+                        };
+
+                        mediaRecorder.start();
+                        recordBtn.style.display = 'none';
+                        stopBtn.style.display = 'block';
+                        recordingStatus.style.display = 'block';
+                        audioPlayback.style.display = 'none';
+
+                    } catch (err) {
+                        console.error("Error accessing microphone:", err);
+                        alert('Could not access the microphone. Please ensure you have given permission.');
+                    }
+                });
+            }
+
+            if(stopBtn) {
+                stopBtn.addEventListener('click', () => {
+                    if (mediaRecorder && mediaRecorder.state === 'recording') {
+                        mediaRecorder.stop();
+                        recordBtn.style.display = 'block';
+                        stopBtn.style.display = 'none';
+                        recordingStatus.style.display = 'none';
+                    }
+                });
+            }
+
+            const complaintForm = document.getElementById('complaint-form');
+            if(complaintForm) {
+                complaintForm.addEventListener('submit', function(event) {
+                    event.preventDefault(); 
+                    
+                    const isAudioRecorded = audioPlayback.src && audioPlayback.src.startsWith('blob:');
+                    let confirmationMessage = 'Your complaint has been submitted successfully!';
+                    if (isAudioRecorded) {
+                        confirmationMessage += ' (with audio)';
+                    }
+
+                    alert(confirmationMessage);
+                    showPage('track-issues-page'); 
+                });
+            }
+        });
+
+        // --- Language Switcher Logic ---
+        const languageData = {
+            "en": {
+                "title": "Jal Gram",
+                "hero_title": "Empowering Villages with Smart Water Management",
+                "hero_subtitle": "A simple digital assistant for Gram Panchayats to easily monitor, maintain, and sustain their local water supply systems.",
+                "gp_login_button": "Gram Panchayat Login",
+                "civilian_login_button": "Civilian Login/Register",
+                "report_problem_button": "Report a Problem",
+                "welcome_user": "Welcome, Sarpanch Rekha",
+                "welcome_civilian": "Welcome, Ramesh",
+                "report_new_issue": "Report a New Issue",
+                "track_my_issues": "Track My Issues",
+                "my_submitted_issues": "My Submitted Issues",
+                "submitted": "Submitted",
+                "daily_monitoring": "Daily Monitoring",
+                "faults_alerts": "Faults & Alerts",
+                "water_quality_checks": "Water Quality Checks",
+                "reports_analytics": "Reports & Analytics",
+                "community_feedback": "Community Feedback",
+                "maintenance_scheduler": "Maintenance Scheduler",
+                "daily_monitoring_form_title": "Daily Monitoring Report",
+                "pump_hours": "Pump Running Hours",
+                "valve_status": "Main Valve Status",
+                "closed": "Closed",
+                "open": "Open",
+                "water_storage_level": "Water Storage Level (%)",
+                "submit_report": "Submit Report",
+                "alert1_title": "Leak Detected: Near Primary School",
+                "alert1_time": "Reported: 2 hours ago",
+                "alert2_title": "Preventive Maintenance Due: Pump Motor",
+                "alert2_time": "Due in: 3 days",
+                "water_quality_entry_title": "Log Water Quality Test",
+                "chlorine_level": "Chlorine Level (mg/L)",
+                "ph_value": "pH Value",
+                "turbidity_ntu": "Turbidity (NTU)",
+                "log_test_results": "Log Test Results",
+                "weekly_supply_hours": "Weekly Water Supply Hours",
+                "export_report": "Export Report (PDF)",
+                "report_issue_title": "Report an Issue",
+                "report_issue_desc": "Villagers can report problems here. Your location will be automatically tagged.",
+                "report_issue_audio_desc": "Please describe your problem by recording an audio message. You can also add a photo.",
+                "issue_type": "Type of Issue",
+                "issue_leak": "Leakage",
+                "issue_no_water": "No Water",
+                "issue_dirty_water": "Dirty Water",
+                "issue_other": "Other",
+                "describe_issue": "Describe the Issue",
+                "upload_photo": "Upload Photo (Optional)",
+                "add_evidence": "Add Evidence (Optional)",
+                "record_complaint": "Record Your Complaint",
+                "start_recording": "Start Recording",
+                "stop_recording": "Stop Recording",
+                "recording": "Recording...",
+                "submit_issue": "Submit Issue",
+                "status": "Status:",
+                "resolved": "Resolved",
+                "in_progress": "In Progress",
+                "feedback1_title": "No water in Harijan Basti",
+                "feedback2_title": "Low pressure near Anganwadi",
+                "welcome_back": "Welcome!",
+                "civilian_portal": "Civilian Portal",
+                "gp_portal": "Gram Panchayat Portal",
+                "gp_id": "GP ID / Email / Phone",
+                "login": "Login",
+                "register": "Register",
+                "email_phone": "Email / Phone Number",
+                "password": "Password",
+                "full_name": "Full Name",
+                "gram_panchayat": "Gram Panchayat"
+            },
+            "hi": {
+                "title": "जल ग्राम",
+                "hero_title": "स्मार्ट जल प्रबंधन से गांवों को सशक्त बनाना",
+                "hero_subtitle": "ग्राम पंचायतों के लिए अपनी स्थानीय जल आपूर्ति प्रणालियों की आसानी से निगरानी, रखरखाव और उसे बनाए रखने के लिए एक सरल डिजिटल सहायक।",
+                "gp_login_button": "ग्राम पंचायत लॉगिन",
+                "civilian_login_button": "नागरिक लॉगिन/रजिस्टर",
+                "report_problem_button": "समस्या की रिपोर्ट करें",
+                "welcome_user": "आपका स्वागत है, सरपंच रेखा",
+                "welcome_civilian": "आपका स्वागत है, रमेश",
+                "report_new_issue": "एक नई समस्या की रिपोर्ट करें",
+                "track_my_issues": "मेरी समस्याओं को ट्रैक करें",
+                "my_submitted_issues": "मेरी प्रस्तुत समस्याएँ",
+                "submitted": "प्रस्तुत किया गया",
+                "daily_monitoring": "दैनिक निगरानी",
+                "faults_alerts": "गड़बड़ियां और अलर्ट",
+                "water_quality_checks": "पानी की गुणवत्ता की जांच",
+                "reports_analytics": "रिपोर्ट और विश्लेषण",
+                "community_feedback": "सामुदायिक प्रतिक्रिया",
+                "maintenance_scheduler": "रखरखाव अनुसूचक",
+                "daily_monitoring_form_title": "दैनिक निगरानी रिपोर्ट",
+                "pump_hours": "पंप चलने के घंटे",
+                "valve_status": "मुख्य वाल्व की स्थिति",
+                "closed": "बंद",
+                "open": "खुला",
+                "water_storage_level": "जल भंडारण स्तर (%)",
+                "submit_report": "रिपोर्ट जमा करें",
+                "alert1_title": "रिसाव का पता चला: प्राथमिक विद्यालय के पास",
+                "alert1_time": "रिपोर्ट किया गया: 2 घंटे पहले",
+                "alert2_title": "निवारक रखरखाव देय: पंप मोटर",
+                "alert2_time": "देय: 3 दिनों में",
+                "water_quality_entry_title": "पानी की गुणवत्ता परीक्षण लॉग करें",
+                "chlorine_level": "क्लोरीन स्तर (mg/L)",
+                "ph_value": "पीएच मान",
+                "turbidity_ntu": "गंदलापन (NTU)",
+                "log_test_results": "परीक्षण परिणाम लॉग करें",
+                "weekly_supply_hours": "साप्ताहिक जल आपूर्ति घंटे",
+                "export_report": "रिपोर्ट निर्यात करें (PDF)",
+                "report_issue_title": "एक समस्या की रिपोर्ट करें",
+                "report_issue_desc": "ग्रामीण यहां समस्याओं की रिपोर्ट कर सकते हैं। आपका स्थान स्वचालित रूप से टैग हो जाएगा।",
+                "report_issue_audio_desc": "कृपया ऑडियो संदेश रिकॉर्ड करके अपनी समस्या का वर्णन करें। आप एक फोटो भी जोड़ सकते हैं।",
+                "issue_type": "समस्या का प्रकार",
+                "issue_leak": "रिसाव",
+                "issue_no_water": "पानी नहीं है",
+                "issue_dirty_water": "गंदा पानी",
+                "issue_other": "अन्य",
+                "describe_issue": "समस्या का वर्णन करें",
+                "upload_photo": "फोटो अपलोड करें (वैकल्पिक)",
+                "add_evidence": "सबूत जोड़ें (वैकल्पिक)",
+                "record_complaint": "अपनी शिकायत रिकॉर्ड करें",
+                "start_recording": "रिकॉर्डिंग शुरू करें",
+                "stop_recording": "रिकॉर्डिंग रोकें",
+                "recording": "रिकॉर्डिंग हो रही है...",
+                "submit_issue": "समस्या जमा करें",
+                "status": "स्थिति:",
+                "resolved": "हल किया गया",
+                "in_progress": "प्रगति में है",
+                "feedback1_title": "हरिजन बस्ती में पानी नहीं",
+                "feedback2_title": "आंगनवाड़ी के पास कम दबाव",
+                "welcome_back": "आपका स्वागत है!",
+                "civilian_portal": "नागरिक पोर्टल",
+                "gp_portal": "ग्राम पंचायत पोर्टल",
+                "gp_id": "जीपी आईडी / ईमेल / फोन",
+                "login": "लॉगिन",
+                "register": "रजिस्टर",
+                "email_phone": "ईमेल / फ़ोन नंबर",
+                "password": "पासवर्ड",
+                "full_name": "पूरा नाम",
+                "gram_panchayat": "ग्राम पंचायत"
+            }
+        };
+
+        function switchLanguage(lang) {
+            document.querySelectorAll('[data-lang-key]').forEach(element => {
+                const key = element.getAttribute('data-lang-key');
+                if (languageData[lang] && languageData[lang][key]) {
+                    element.textContent = languageData[lang][key];
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+
